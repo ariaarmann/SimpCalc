@@ -18,7 +18,8 @@ int GCD(int a, int b);
 int LCM(int a, int b);
 int prime(int a);
 int prime_divisors(int x);
-double quad_eq(double a , double b , double c);
+int prime_divisor_count(int x);
+double quad_eq(double a, double b, double c);
 
 int main()
 {
@@ -144,13 +145,21 @@ int main()
                 printf("\n Not Prime!\n\n");
             continuee();
             break;
-        case 11: //Prime divisors
+        case 11: // Prime divisors
             clear_terminal();
             a = 0;
             printf("Enter the number: ");
             scanf("%lf", &a);
             printf("\nPrime Divisors of the number are: ");
             prime_divisors(a);
+            printf("\n");
+            int divisor_count = prime_divisor_count(a);
+            if (divisor_count > 1)
+                printf("There are %d different divisors for this number!", prime_divisor_count(a));
+            else if (divisor_count == 1)
+                printf("There is only one prime divisor for this number!");
+            else
+                printf("The number has no prime divisors!");
             printf("\n\n");
             continuee();
             break;
@@ -168,7 +177,7 @@ int main()
             scanf("%lf", &c);
             printf("\n");
             // printf("%lf" , quad_eq(a,b,c));
-            quad_eq(a,b,c);
+            quad_eq(a, b, c);
             printf("\n\n");
             continuee();
             break;
@@ -280,7 +289,7 @@ int prime_divisors(int x)
     {
         if (prime(i) == 1)
         {
-           
+
             while (x % i == 0)
             {
                 x /= i;
@@ -289,7 +298,7 @@ int prime_divisors(int x)
                     printf("%d", i);
                     break;
                 }
-             
+
                 printf("%d*", i);
             }
         }
@@ -315,34 +324,34 @@ int prime_divisor_count(int x)
     }
     return count;
 }
-double quad_eq(double a , double b , double c)
+double quad_eq(double a, double b, double c)
 {
-        if ((a == 0)&&(b!=0)){
-        
-        double res = (double)(-c)/b;
-        
-        printf("%lf" , res);
+    if ((a == 0) && (b != 0))
+    {
+
+        double res = (double)(-c) / b;
+
+        printf("%lf", res);
     }
     else
     {
-        double delta = ((power(b , 2)) - (4*a*c));
-        if (delta > (double) 0)
+        double delta = ((power(b, 2)) - (4 * a * c));
+        if (delta > (double)0)
         {
             double res1 = -b + square_root(delta);
-            res1 = res1/(2*a);
+            res1 = res1 / (2 * a);
             double res2 = -b - square_root(delta);
-            res2 = res2/(2*a);
-            printf("the answers of eqasion are : X1 = %lf , X2 = %lf" , res1 , res2);
+            res2 = res2 / (2 * a);
+            printf("the answers of eqasion are : X1 = %lf , X2 = %lf", res1, res2);
         }
-        else if (delta<(double)0) 
+        else if (delta < (double)0)
         {
             printf("There is no rational answers for the eqasion!");
         }
         else
         {
-            double res = -b/(2*a);
-            printf("The answer of eqasion is : X = %lf" , res);
-
+            double res = -b / (2 * a);
+            printf("The answer of eqasion is : X = %lf", res);
         }
     }
     return 1;
